@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Authorization Callback — Revuelto Construction</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .code-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin: 10px 0 22px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14px;
+    word-break: break-all;
+    user-select: all;
+  }
+  .label {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  button {
+    font: inherit;
+    font-size: 15px;
+    padding: 9px 18px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+  }
+  button:hover { opacity: .9; }
+  #err { color: #b3261e; }
+  @media (prefers-color-scheme: dark) { #err { color: #f2b8b5; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="brand"><a href="index.html">Revuelto Construction</a></p>
+  <p class="tagline">QuickBooks Online Data Integration</p>
+</header>
+
+<h1>Authorization callback</h1>
+
+<div id="ok" style="display:none">
+  <p>Authorization succeeded. Copy the line below and paste it into the
+     <code>get_tokens.py</code> prompt on your machine.</p>
+
+  <p class="label">Paste this</p>
+  <div class="code-box" id="combined"></div>
+  <button id="copy">Copy to clipboard</button>
+
+  <div class="note">
+    <p>
+      This value is single-use and expires within minutes. It is shown only in
+      your own browser and is never transmitted to or stored by this site,
+      which is a static page with no server component.
+    </p>
+  </div>
+
+  <h2>Details</h2>
+  <p class="label">Authorization code</p>
+  <div class="code-box" id="code"></div>
+  <p class="label">Company ID (realmId)</p>
+  <div class="code-box" id="realm"></div>
+</div>
+
+<div id="fail" style="display:none">
+  <p id="err"></p>
+  <p>Close this tab and run the authorization again.</p>
+</div>
+
+<nav class="links">
+  <a href="index.html">Home</a>
+  <a href="privacy.html">Privacy Policy</a>
+</nav>
+
+<footer>
+  <p><strong>Revuelto Construction</strong></p>
+  <p>Contact: kd.ptdl1@anphatholdings.vn</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var code = q.get("code");
+  var realm = q.get("realmId");
+  var error = q.get("error");
+
+  if (error || !code || !realm) {
+    document.getElementById("fail").style.display = "block";
+    document.getElementById("err").textContent =
+      "Authorization failed: " + (error || "the response was missing the code or realmId.");
+    return;
+  }
+
+  var combined = code + " " + realm;
+  document.getElementById("ok").style.display = "block";
+  document.getElementById("combined").textContent = combined;
+  document.getElementById("code").textContent = code;
+  document.getElementById("realm").textContent = realm;
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var btn = this;
+    navigator.clipboard.writeText(combined).then(function () {
+      btn.textContent = "Copied";
+      setTimeout(function () { btn.textContent = "Copy to clipboard"; }, 1800);
+    }).catch(function () {
+      btn.textContent = "Select the text above and copy manually";
+    });
+  });
+})();
+</script>
+</body>
+</html>
