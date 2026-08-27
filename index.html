@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revuelto Construction — QuickBooks Data Integration</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="brand"><a href="index.html">Revuelto Construction</a></p>
+  <p class="tagline">QuickBooks Online Data Integration</p>
+</header>
+
+<h1>QuickBooks Data Integration</h1>
+<p class="updated">Internal reporting application</p>
+
+<p>
+  This application connects the QuickBooks Online company files operated by
+  Revuelto Construction to the company's internal data warehouse. It reads
+  accounting records on a scheduled basis so that finance and management
+  reporting can be produced across all of the group's entities from a single
+  source.
+</p>
+
+<div class="note">
+  <p>
+    <strong>This is an internal application.</strong> It is not offered to the
+    public, is not listed on the Intuit App Store, and is used solely by
+    authorized personnel of Revuelto Construction to access the company's own
+    accounting data.
+  </p>
+</div>
+
+<h2>What the application does</h2>
+<ul>
+  <li>Reads accounting data from the company's QuickBooks Online files using the
+      Intuit QuickBooks Online Accounting API.</li>
+  <li>Stores that data in the company's private Microsoft Fabric environment.</li>
+  <li>Refreshes the data on a scheduled basis, once per day.</li>
+  <li>Makes the consolidated data available for internal financial reporting.</li>
+</ul>
+
+<h2>What the application does not do</h2>
+<ul>
+  <li>It does not create, modify, or delete any records in QuickBooks Online.
+      Access is read-only.</li>
+  <li>It does not share data with any third party.</li>
+  <li>It does not process payments or handle payment card data.</li>
+</ul>
+
+<h2>Connecting and disconnecting</h2>
+<p>
+  Authorization is performed by an administrator of Revuelto Construction
+  through Intuit's standard OAuth 2.0 consent screen. A company can be
+  disconnected at any time from within QuickBooks Online, under
+  <em>Settings &rarr; Manage app connections</em>. See the
+  <a href="disconnect.html">disconnect page</a> for details.
+</p>
+
+<nav class="links">
+  <a href="eula.html">End-User License Agreement</a>
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="disconnect.html">Disconnect</a>
+</nav>
+
+<footer>
+  <p><strong>Revuelto Construction</strong></p>
+  <p>Contact: kd.ptdl1@anphatholdings.vn</p>
+</footer>
+
+</div>
+</body>
+</html>
